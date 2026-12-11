@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<title>Tube Coffee – ប្រឡងទ្រឹស្តី Q&A</title>
+<meta name="claude:search" content="Khmer-language practice exam quiz for Tube Coffee staff with true/false, multiple-choice and grid questions. Pick answers, submit, and see per-question scores like a Google Form, total out of 70 with pass at 59. Also known as a training test or theory exam.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#f1f3f2;--card:#fff;--tx:#1d2521;--mu:#68736e;--g:#2f8f74;--ok:#16794c;--no:#c0392b;--bd:#dfe5e2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121715;--card:#1b2320;--tx:#e8eeeb;--mu:#93a19a;--g:#3aa585;--ok:#4cc98a;--no:#ef7a6c;--bd:#2c3833}}
+:root[data-theme="dark"]{--bg:#121715;--card:#1b2320;--tx:#e8eeeb;--mu:#93a19a;--g:#3aa585;--ok:#4cc98a;--no:#ef7a6c;--bd:#2c3833}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 "Noto Sans Khmer",system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:12px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px 16px;margin:10px 0}
+.bar{background:var(--g);color:#fff;border-radius:10px;padding:10px 16px;margin:18px 0 0;display:flex;justify-content:space-between;font-weight:700}
+.q{display:flex;justify-content:space-between;gap:10px;font-weight:600}.sc{white-space:nowrap;font-size:14px;color:var(--mu)}
+.sc.ok{color:var(--ok)}.sc.no{color:var(--no)}
+label{display:flex;gap:10px;align-items:flex-start;padding:7px 8px;border-radius:8px;cursor:pointer}
+label:hover{background:var(--bg)}label.right{background:color-mix(in srgb,var(--ok) 16%,transparent)}label.wrong{background:color-mix(in srgb,var(--no) 16%,transparent)}
+input[type=radio]{accent-color:var(--g);margin-top:7px}
+input[type=text]{width:100%;font:inherit;padding:8px;border:1px solid var(--bd);border-radius:8px;background:var(--bg);color:var(--tx);margin:4px 0 10px}
+.w{font-size:12px;color:#b9770e}.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}td,th{padding:6px;text-align:center;border-bottom:1px solid var(--bd)}td:first-child{text-align:left;min-width:120px}
+.res{font-size:20px;font-weight:700;text-align:center}.pass{color:var(--ok)}.fail{color:var(--no)}
+button{font:inherit;font-weight:700;border:0;border-radius:8px;padding:11px 22px;margin:6px 6px 6px 0;background:var(--g);color:#fff;cursor:pointer}button.s{background:var(--mu)}
+#top{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:6px 0;z-index:5;display:flex;justify-content:space-between;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<div class="card"><h2 style="margin:0 0 6px">ប្រឡងទ្រឹស្តី – Tube Coffee</h2>
+<div>រយៈពេល 30នាទី · សរុប <b>70ពិន្ទុ</b> · ជាប់ពី <b>59ពិន្ទុ</b> ឡើងទៅ</div>
+<div class="w" style="margin-top:6px">⚠ = អត្ថបទមើលមិនច្បាស់ក្នុងវីដេអូ សូមពិនិត្យឡើងវិញ (កែក្នុងទិន្នន័យ D ខាងក្រោម)</div></div>
+<div class="card"><label style="display:block;padding:0">ឈ្មោះពេញ (ខ្មែរ)<input type="text"></label><label style="display:block;padding:0">ឈ្មោះពេញ (ឡាតាំង)<input type="text"></label><label style="display:block;padding:0">សាខា (ឧទាហរណ៍: KDT)<input type="text"></label><label style="display:block;padding:0">អត្តលេខ (ឧទាហរណ៍: TUB-OP-0350)<input type="text"></label></div>
+<div id="top"><span id="prog">ឆ្លើយ 0/59</span><span id="live"></span></div>
+<div id="quiz"></div>
+<div class="card" id="out" style="display:none"></div>
+<button id="sub">ដាក់ស្នើ</button><button class="s" id="rst">ចាប់ផ្តើមឡើងវិញ</button>
+</main>
+<script>
+// D: [section title, type, items]. TF item=[text,1(ត្រូវ)/0(ខុស),uncertain]. MC item=[text,[options],correctIndex,uncertain]. Grid=[text,cols,[[row,colIndex]],uncertain]
+const T=["ត្រូវ","ខុស"];
+const D=[
+["ផ្នែកសំណួរ ត្រូវ ឬ ខុស","tf",[
+["ទឹកស៊ុប 1ចាន មានទម្ងន់ 200g (±10)។",1],
+["ពងមាន់ទុកបាន 3 ថ្ងៃ បន្ទាប់ពីដាក់ប្រើប្រាស់។",0],
+["ទឹកខ្លាញ់ស្រូបបាយ 1វែក មានទម្ងន់ 22g (±2)។",1],
+["ខ្ទឹមបារាំង 1ជម្រៀប មានទម្ងន់ 20g (±5)។",1],
+["គ្រឿងបន្លែរបស់មីសាច់ស្រួយមានម្ទេសហ៊ុយ។",0],
+["ខ្ទឹមសចិញ្ច្រាំ 1ស្លាបព្រា មានទម្ងន់ 3g (±2)។",0],
+["បាយមាន់គ្រឿងត្រូវប្រើបាយស 1500g ដើម្បីលាយ។",0],
+["ជីរណា 1វែក មានទម្ងន់ 5g (±2)។",1],
+["បាយមាន់គ្រឿងត្រូវញ៉ាំជាមួយទឹកត្រីកោះកុងហិល។",0],
+["ស្លឹកម្រះព្រៅ 1ជម្រៀប មានទម្ងន់ 20g (±2)។",1,1],
+["ម្ទេសឆា 1វែក មានទម្ងន់ 10g (±2)។",0],
+["គ្រឿងបន្លែមរបស់លតឆាសាច់គោគឺទឹកត្រីជូរអម។",1],
+["គ្រកូន 1វែក មានទម្ងន់ 15g (±5)។",1],
+["គ្រឿងបន្លែមរបស់បាយគោងៀត គឺជ្រក់គ្រកូន។",1],
+["កូនខាត់ណា 1ជម្រៀប មានទម្ងន់ 20g (±5)។",1],
+["ប្រភេទបាយទាំងអស់គឺញ៉ាំជាមួយគ្រឿងបន្លែម ទឹកត្រីកោះកុង និងជ្រក់ត្រសក់។",0],
+["ម្ហូបទាំងអស់ដាក់ទុកបានរយៈពេល 5ម៉ោង បន្ទាប់ពីធ្វើរួច។",0,1],
+["ទឹកម្សៅស្រួយ 1វែក មានទម្ងន់ 30g (±2)។",1],
+["ពងមាន់ក្រឡុក 1ជម្រៀប មានទម្ងន់ 15g (±2)។",1],
+["ប្រេងឆា 1វែក មានទម្ងន់ 9g (±2)។",0],
+["ស្លឹកខ្ទឹម 1ជម្រៀប មានទម្ងន់ 2g (±2)។",1],
+["កូនខាត់ណា 1ជម្រៀប មានទម្ងន់ 15g (±3)។",0],
+["ស្លឹកខ្ទឹម 1ជម្រៀប មានទម្ងន់ 2g (±2)។",1],
+["ទឹកម្សៅឡុកឡាក់ 1វែក មានទម្ងន់ 25g (±2)។",0,1],
+["ម្ទេស 1ស្លាបព្រា មានទម្ងន់ 14g (±2)។",1,1],
+["សណ្តែកបណ្តុះ 1ជម្រៀប មានទម្ងន់ 20g (±5)។",0],
+["បាយត្រីចៀនមានប៉េងប៉ោះ 4 ចំណិត។",0],
+["ទឹកផ្សំឆាខ្មៅ 1វែក មានទម្ងន់ 20g (±2)។",1],
+["ប៉ាតេ 3ចំណិត មានទម្ងន់ 30g (±10)។",0,1]]],
+["ផ្នែកសំណួរ បំពេញចន្លោះ","mc",[
+["ពេលដាក់ទឹកម្សៅឆាខ្មៅចូល ត្រូវឆា…",["១០ត្រឡប់","៥ត្រឡប់"],0],
+["បន្ទាប់ពីដាក់សាច់ឡុកឡាកចូល ត្រូវឆា…និងតម្លើងភ្លើង… ពេលចម្អិនបាយឡុកឡាក់",["សាច់, 20នាទី, 80%","ទឹកម្សៅដៅ, 10ត្រឡប់, 80%"],0,1],
+["…ត្រូវតម្រៀបប៉េងប៉ោះ 4ចំណិត",["បាយមាន់បំពង","បាយឡុកឡាក់"],0],
+["ពេលចម្អិនបាយឡុកឡាក់ ដាក់ខ្ទឹមបារាំង… ត្រូវ…",["2ជម្រៀប (40g), 10ត្រឡប់ 2ដង","2ជម្រៀប (40g), 10ត្រឡប់"],1],
+["ពេលចម្អិនបាយឡុកឡាក់ ដាក់ខ្ទីមស 1ជម្រៀប (…) ត្រូវឆា…",["…, 2g, 5ត្រឡប់","…, 3g, 5ត្រឡប់"],1],
+["ពេលរៀបចំបាយបឋម តម្រៀប… បន្ទាប់ពី…",["សាច់, ពងមាន់ក្រឡុក","ត្រសក់, ប៉េងប៉ោះ"],0],
+["បាយមាន់ស៊ីអ៊ីវត្រូវប្រើត្រសក់ … ចំណិត",["4ចំណិត","3ចំណិត"],1,1],
+["ចំពោះមីសាច់ស្រួយ ត្រូវស្រុះត្រកូន ក្នុងទឹកខ្មុះ រយៈពេល…",["10នាទី","30នាទី"],0,1],
+["ចំពោះមីសាច់ស្រួយ ត្រូវស្រុះសាច់ ក្នុងទឹកខ្មុះ រយៈពេល…",["30នាទី","15នាទី"],0,1]]],
+["ផ្នែកសំណួរ ជ្រើសរើស","mc",[
+["ទឹកត្រីកោះកុង 1ប្រអប់មានបរិមាណប៉ុន្មាន?",["30g","25g"],1],
+["តើគ្រប់ប្រភេទបាយទាំងអស់ត្រូវថ្លឹងបាយចំនួនប៉ុន្មាន?",["200g","180g"],0],
+["មីសាច់ស្រួយមានគ្រឿងផ្សំដូចជា៖ សាច់ មីសាច់ស្រួយ ត្រកួន… ទឹកផ្សំមីសាច់ស្រួយ និង…",["ជីរណា","ម្ទេសហ៊ុយ"],0],
+["បាយបឋមមានគ្រឿងផ្សំដូចជា៖ សាច់ជ្រូក ពងមាន់ក្រឡុក ពងមាន់ខ បាយស និង…",["គ្រឿងបន្ថែម","ទឹកខ្លាញ់ស្រូបបាយ"],1],
+["តើការបំពងសាច់ជ្រូកត្រូវកំណត់កម្តៅប៉ុន្មានអង្សាសេ?",["150អង្សាសេ, 3នាទី","130អង្សាសេ, 7នាទី"],0],
+["ទឹកត្រីកោះកុង និងជ្រក់ត្រសក់ជាគ្រឿងបន្លែរបស់ម្ហូបដូចជា៖",["បាយបឋម, បាយមាន់ស៊ីអ៊ីវ, បាយមាន់គ្រឿង និងបាយមាន់បំពង","បាយបឋម, បាយមាន់ស្ទីម, បាយមាន់គ្រឿង និងបាយមាន់បំពង"],0],
+["តើសាច់នៅក្រុមទឹ១មានសាច់អ្វីខ្លះ?",["សាច់បាយមាន់ស៊ីអ៊ីវ សាច់គោងៀត សាច់ត្រីប្រលាក់","សាច់មីសាច់ស្រួយ សាច់លតឆា សាច់ឡុកឡាក់"],1],
+["តើការបំពងសាច់មាន់ត្រូវកំណត់កម្តៅប៉ុន្មានអង្សាសេ?",["150អង្សាសេ","170អង្សាសេ"],1],
+["បាយមាន់បំពងមានគ្រឿងផ្សំដូចជា៖",["ពងមាន់ សាច់មាន់ បាយមាន់បំពង និងត្រសក់","ពងមាន់ សាច់មាន់ បាយមាន់បំពង និងជីវ៉ាន់ស៊ុយ"],1],
+["តើបាយមាន់ស៊ីអ៊ីវមានគ្រឿងផ្សំអ្វីខ្លះ?",["សាច់មាន់ស៊ីអ៊ីវ បាយមាន់បំពង ប៉េងប៉ោះទុំ ត្រសក់ ជីវ៉ាន់ស៊ុយ","សាច់មាន់ស៊ីអ៊ីវ បាយមាន់បំពង ត្រសក់ ជីវ៉ាន់ស៊ុយ"],0],
+["តើបាយមាន់ស៊ីអ៊ីវប្រើប្រាស់បាយអ្វី?",["បាយស","បាយមាន់បំពង"],1],
+["តើសាច់មាន់ត្រូវបំពងរយៈពេលប៉ុន្មាននាទី?",["6នាទី","5នាទី"],0],
+["តើមាន់អាចបំពងក្នុងទម្រប្រេងច្រើនបំផុតបានប៉ុន្មានដុំ?",["5ដុំ","3ដុំ"],0],
+["តើម្ហូបបាយអ្វីខ្លះដែលប្រើបាយស?",["បាយបឋម, បាយឡុកឡាក់ និងបាយគោងឿត","បាយបឋម, បាយមាន់ស៊ីអ៊ីវ និងបាយស្លាបមាន់"],0]]],
+["ផ្នែកសំណួរ ជ្រើសរើស (តារាង)","grid",[
+["ចូរជ្រើសរើសបរិមាណទឹកម្សៅឱ្យបានត្រឹមត្រូវតាមប្រភេទម្ហូបនីមួយៗ",["5g","10g","15g","20g","25g","30g"],[["ទឹកម្សៅមីសាច់ស្រួយ",5],["ទឹកម្សៅដៅ",3],["ទឹកម្សៅឡុកឡាក់",3],["គ្រកូន",2],["ជីរណា",0]],1],
+["ប្រាប់ពីរម៉ោងផុតកំណត់របស់គ្រឿងផ្សំនីមួយៗ",["3h","24h","14h","48h","72h"],[["បាយមាន់បំពង",0],["ស្លឹកខ្ទឹម",1],["ជ្រក់ស្វាយ",1],["ទឹកខ្លាញ់",0],["លតលាយ",3],["ប៉ាតេចៀន",0],["ទឹកស៊ុប",1],["ម្ទេសឆា",1]],1]]],
+["ផ្នែកសំណួរ ជ្រើសរើស (ត)","mc",[
+["ការ DEFROST ត្រូវទុកបានប៉ុន្មានថ្ងៃ?",["7","5"],1,1],
+["តើលតឆាសាច់គោមានគ្រឿងផ្សំអ្វីខ្លះ?",["ពងមាន់ ប្រេងឆា ប៉ាតេ សាច់គោ ទឹកផ្សំឆាខ្មៅ លត កូនខាតណា សណ្ដែកបណ្ដុះ និងម្ទេស","ពងមាន់ ប្រេងឆា ប៉ាតេ សាច់គោ ទឹកផ្សំលតឆា លត កូនខាតណា សណ្ដែកបណ្ដុះ"],0],
+["តើម្ហូបអ្វីខ្លះដែលមិនមានប៉េងប៉ោះខ្ចី?",["បាយឡុកឡាក់បាយ","ពងទាត្រីប្រម៉ា"],0],
+["តើជីវ៉ាន់ស៊ុយ ប្រើសម្រាប់លម្អម្ហូបអ្វីខ្លះ?",["បាយស៊ីអ៊ីវ, បាយមាន់គ្រឿង និងបាយមាន់បំពង","បាយស៊ីអ៊ីវ, បាយមាន់គ្រឿង និងបាយឡុកឡាក់"],0],
+["តើលតលាយត្រូវមានទម្ងន់ប៉ុន្មានក្រាម?",["150g","130g"],0]]]
+];
+const $=s=>document.querySelector(s);let done=false,Q=[];
+function build(){done=false;Q=[];const z=$("#quiz");z.innerHTML="";$("#out").style.display="none";$("#sub").disabled=false;
+D.forEach(([title,ty,items],si)=>{let pts=ty=="grid"?items.reduce((a,i)=>a+i[2].length,0):items.length;
+z.insertAdjacentHTML("beforeend",`<div class="bar"><span>${title}</span><span>${pts} ពិន្ទុ</span></div>`);
+items.forEach((it,i)=>{const id=Q.length,c=document.createElement("div");c.className="card";let o,u,max;
+if(ty=="tf"){o=T;u=it[2];max=1}else if(ty=="mc"){o=it[1];u=it[3];max=1}else{u=it[3];max=it[2].length}
+let h=`<div class="q"><span>${id+1}. ${it[0]}${u?' <span class="w">⚠</span>':''}</span><span class="sc" id="sc${id}">${max}pt</span></div>`;
+if(ty=="grid"){h+=`<div class="tbl"><table><tr><th></th>${it[1].map(x=>`<th>${x}</th>`).join("")}</tr>${it[2].map((r,ri)=>`<tr><td>${r[0]}</td>${it[1].map((x,ci)=>`<td><input type=radio name="q${id}_${ri}" value="${ci}"></td>`).join("")}</tr>`).join("")}</table></div>`}
+else h+=o.map((x,k)=>`<label><input type=radio name="q${id}" value="${k}"><span>${x}</span></label>`).join("");
+c.innerHTML=h;z.appendChild(c);Q.push({ty,it,max,c})})});upd()}
+function upd(){let n=0;Q.forEach((q,id)=>{if(q.ty=="grid"){n+=q.it[2].filter((r,ri)=>document.querySelector(`input[name=q${id}_${ri}]:checked`)).length}else if(document.querySelector(`input[name=q${id}]:checked`))n++});$("#prog").textContent=`ឆ្លើយ ${n}/${Q.reduce((a,q)=>a+q.max,0)}`}
+document.addEventListener("change",e=>{if(!done)upd()});
+function ans(n){const e=document.querySelector(`input[name=${n}]:checked`);return e?+e.value:-1}
+$("#sub").onclick=()=>{if(done)return;done=true;let tot=0;
+Q.forEach((q,id)=>{let got=0;const sc=$("#sc"+id);
+if(q.ty=="grid"){q.it[2].forEach((r,ri)=>{const a=ans(`q${id}_${ri}`);if(a==r[1])got++;const t=document.querySelector(`input[name=q${id}_${ri}][value="${r[1]}"]`).closest("td");t.style.background="color-mix(in srgb,var(--ok) 25%,transparent)";if(a>=0&&a!=r[1])document.querySelector(`input[name=q${id}_${ri}][value="${a}"]`).closest("td").style.background="color-mix(in srgb,var(--no) 25%,transparent)"})}
+else{const k=q.ty=="tf"?(q.it[1]?0:1):q.it[2],a=ans("q"+id);if(a==k)got=1;q.c.querySelectorAll("label").forEach((l,i)=>{if(i==k)l.classList.add("right");else if(i==a)l.classList.add("wrong")})}
+tot+=got;sc.textContent=`${got}/${q.max}`;sc.className="sc "+(got==q.max?"ok":"no")});
+const p=tot>=59;$("#out").style.display="block";$("#out").innerHTML=`<div class="res">ពិន្ទុសរុប ${tot} / 70</div><div class="res ${p?"pass":"fail"}">${p?"ជាប់ ✓":"ធ្លាក់ ✗"} <span style="font-size:14px;font-weight:400;color:var(--mu)">(ជាប់ពី 59 ឡើងទៅ)</span></div>`;
+$("#live").textContent=`${tot}/70`;$("#out").scrollIntoView({behavior:"smooth"});$("#sub").disabled=true};
+$("#rst").onclick=()=>{build();$("#live").textContent="";scrollTo({top:0,behavior:"smooth"})};
+build();
+</script>
+</body>
+</html>
